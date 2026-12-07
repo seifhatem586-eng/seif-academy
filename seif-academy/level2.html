@@ -5,16 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مواد الفرقة الثانية</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/dist/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         body { font-family: 'Segoe UI', sans-serif; background-color: #0b0f1a; scroll-behavior: smooth; }
         details > summary { list-style: none; }
         details > summary::-webkit-details-marker { display: none; }
+
+        #watermarkLayer {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            pointer-events: none;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 48px;
+            padding: 30px;
+            opacity: 0.14;
+            user-select: none;
+        }
+
+        .watermark-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #cbd5e1;
+            transform: rotate(-25deg);
+            white-space: nowrap;
+        }
     </style>
 </head>
-<body class="text-white p-4 md:p-8">
+<body class="text-white p-4 md:p-8 relative">
 
-    <div class="max-w-6xl mx-auto">
+    <!-- طبقة العلامة المائية -->
+    <div id="watermarkLayer" aria-hidden="true"></div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
         <div class="relative flex flex-col items-center mb-12">
             <div class="w-full flex justify-end mb-4">
                 <a href="index.html" class="flex flex-row-reverse items-center gap-2 text-cyan-400 no-underline hover:text-white transition group">
@@ -173,12 +202,6 @@
         </div>
     </details>
 
-   
-    <span class="text-[10px] opacity-40 italic">قريباً</span>
-</a>
-        </div>
-    </details>
-
 </div>
             </div>
 
@@ -322,9 +345,33 @@
         </div>
     </div>
 
-    <footer class="mt-20 text-center text-gray-600 text-xs">
-        <p>جميع الحقوق محفوظة © 2026</p>
+    <footer class="mt-20 text-center text-gray-600 text-xs relative z-10">
+        <p>جميع الحقوق محفوظة ©️ 2026</p>
     </footer>
 
+    <script>
+        function renderWatermark() {
+            const layer = document.getElementById('watermarkLayer');
+            if (!layer) return;
+
+            const studentNumber =
+                localStorage.getItem('studentPhone') ||
+                localStorage.getItem('userPhone') ||
+                localStorage.getItem('phone') ||
+                '01016054679';
+
+            layer.innerHTML = '';
+            const count = 36;
+            for (let i = 0; i < count; i++) {
+                const item = document.createElement('div');
+                item.className = 'watermark-item';
+                item.textContent = studentNumber;
+                layer.appendChild(item);
+            }
+        }
+
+        renderWatermark();
+        window.addEventListener('resize', renderWatermark);
+    </script>
 </body>
 </html>
