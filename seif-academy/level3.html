@@ -7,320 +7,371 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-/* كود لتأمين حاوية الفيديو الأصلي */
-.video-wrapper-locked {
-    position: relative;
-    width: 100%;
-}
+        /* كود لتأمين حاوية الفيديو الأصلي */
+        .video-wrapper-locked {
+            position: relative;
+            width: 100%;
+        }
 
-/* قناع الحجب السحري */
-.dynamic-video-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(15, 15, 15, 0.95);
-    backdrop-filter: blur(10px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 999;
-    border-radius: 12px;
-    color: #fff;
-    text-align: center;
-    font-family: sans-serif;
-    padding: 15px;
-    box-sizing: border-box;
-}
+        /* قناع الحجب السحري */
+        .dynamic-video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            border-radius: 12px;
+            color: #fff;
+            text-align: center;
+            font-family: sans-serif;
+            padding: 15px;
+            box-sizing: border-box;
+        }
 
-.dynamic-lock-content h3 {
-    font-size: 18px;
-    margin: 10px 0;
-    color: #fff;
-}
+        .dynamic-lock-content h3 {
+            font-size: 18px;
+            margin: 10px 0;
+            color: #fff;
+        }
 
-.dynamic-lock-content p {
-    font-size: 13px;
-    color: #ccc;
-    margin-bottom: 15px;
-}
+        .dynamic-lock-content p {
+            font-size: 13px;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
 
-.dynamic-sub-btn {
-    background: linear-gradient(135deg, #ff0000, #cc0000);
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    font-size: 14px;
-    font-weight: bold;
-    border-radius: 25px;
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
-    transition: transform 0.2s;
-}
+        .dynamic-sub-btn {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            transition: transform 0.2s;
+        }
 
-.dynamic-sub-btn:hover {
-    transform: scale(1.05);
-}
-</style>
+        .dynamic-sub-btn:hover {
+            transform: scale(1.05);
+        }
+
+        #watermarkLayer {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            pointer-events: none;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 48px;
+            padding: 30px;
+            opacity: 0.14;
+            user-select: none;
+        }
+
+        .watermark-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #cbd5e1;
+            transform: rotate(-25deg);
+            white-space: nowrap;
+        }
+    </style>
 </head>
-<body class="bg-[#0b0f1a] text-white font-sans p-6">
+<body class="bg-[#0b0f1a] text-white font-sans p-6 relative">
 
-    <a href="index.html" class="text-blue-400 no-underline flex items-center gap-2 mb-8">
+    <!-- طبقة العلامة المائية -->
+    <div id="watermarkLayer" aria-hidden="true"></div>
+
+    <a href="index.html" class="text-blue-400 no-underline flex items-center gap-2 mb-8 w-fit relative z-10">
         <i class="fas fa-arrow-right"></i> رجوع للرئيسية
     </a>
-    <h1 class="text-3xl font-bold text-center mb-10">مواد الفرقة التالته</h1>
-<div class="max-w-6xl mx-auto px-4 pb-12">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
-        <div class="space-y-6">
-            <h2 class="text-xl font-bold text-blue-400 mb-4 text-center flex items-center justify-center gap-2 italic">
-                <i class="fas fa-snowflake"></i> الترم الأول
-            </h2>
-            <div class="bg-[#161b2c] border border-gray-800 rounded-3xl p-6 shadow-2xl space-y-3">
-                
-                <details class="group">
-                    <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-blue-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
-                        <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
-                        <span>قواعد بيانات (2)</span>
-                    </summary>
-                    <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
-                        <a href="https://youtu.be/_s6Zkn2fmq0?si=PWGGTNc5_6MQ0rDy" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5"> الجزء العملي لغه تعريف البيانات DDL ببرنامج Sql server</a>
-                        <a href="https://youtu.be/r_hTBaf-xQI?si=guNE3Azz-BLn0W1v" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5"> الجزء العملي لغه معالجه البيانات DML ببرنامج Sql server</a>
-                        <a href="#" onclick="alert('عفوا لا توجد فيديوهات حالياً')" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الثالث</a>
-                    </div>
-                </details>
+    <h1 class="text-3xl font-bold text-center mb-10 relative z-10">مواد الفرقة التالته</h1>
+    <div class="max-w-6xl mx-auto px-4 pb-12 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+            <div class="space-y-6">
+                <h2 class="text-xl font-bold text-blue-400 mb-4 text-center flex items-center justify-center gap-2 italic">
+                    <i class="fas fa-snowflake"></i> الترم الأول
+                </h2>
+                <div class="bg-[#161b2c] border border-gray-800 rounded-3xl p-6 shadow-2xl space-y-3">
+                    
+                    <details class="group">
+                        <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-blue-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
+                            <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
+                            <span>قواعد بيانات (2)</span>
+                        </summary>
+                        <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
+                            <a href="https://youtu.be/_s6Zkn2fmq0?si=PWGGTNc5_6MQ0rDy" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5"> الجزء العملي لغه تعريف البيانات DDL ببرنامج Sql server</a>
+                            <a href="https://youtu.be/r_hTBaf-xQI?si=guNE3Azz-BLn0W1v" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5"> الجزء العملي لغه معالجه البيانات DML ببرنامج Sql server</a>
+                            <a href="#" onclick="alert('عفوا لا توجد فيديوهات حالياً')" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الثالث</a>
+                        </div>
+                    </details>
 
-                <details class="group">
-                    <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-blue-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
-                        <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
-                        <span>حزم الاحصاء وبحوث العمليات</span>
-                    </summary>
-                    <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
-                        <a href="https://youtu.be/c1n1N7iHRrc?si=FBwl8Rpi9DoFA5Kq" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الأول</a>
-                        <a href="https://youtu.be/l6u_DQloc00?si=5WNYrSHwraElccHd" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5"> تكمله الفصل الاول</a>
-                         <a href="https://youtu.be/b8ahRGThGnU?si=nT2HaxJmwsFLL-01" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">  الفصل التاني</a>
-                         <a href="https://youtu.be/Efj9NBwf58g?si=tTtP0vxx2KmC_YEi" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">  الفصل التالت</a>
-                         <a href="https://youtu.be/VXS8IO4H2ls?si=OsK8Zutws2mLdAUS" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">  تكمله الفصل التالت </a>
-                         <a href="https://youtu.be/O73MM_HeJuU?si=q65DNZb2mWamRWqD" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">   الفصل الرابع </a>
-                         <a href="https://youtu.be/mv-bqi31z8Y?si=wLS60RwuqA9dWZGS" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">   الفصل السادس </a>
-                    </div>
-                </details>
+                    <details class="group">
+                        <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-blue-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
+                            <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
+                            <span>حزم الاحصاء وبحوث العمليات</span>
+                        </summary>
+                        <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
+                            <a href="https://youtu.be/c1n1N7iHRrc?si=FBwl8Rpi9DoFA5Kq" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الأول</a>
+                            <a href="https://youtu.be/l6u_DQloc00?si=5WNYrSHwraElccHd" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5"> تكمله الفصل الاول</a>
+                            <a href="https://youtu.be/b8ahRGThGnU?si=nT2HaxJmwsFLL-01" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">  الفصل التاني</a>
+                            <a href="https://youtu.be/Efj9NBwf58g?si=tTtP0vxx2KmC_YEi" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">  الفصل التالت</a>
+                            <a href="https://youtu.be/VXS8IO4H2ls?si=OsK8Zutws2mLdAUS" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">  تكمله الفصل التالت </a>
+                            <a href="https://youtu.be/O73MM_HeJuU?si=q65DNZb2mWamRWqD" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">   الفصل الرابع </a>
+                            <a href="https://youtu.be/mv-bqi31z8Y?si=wLS60RwuqA9dWZGS" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">   الفصل السادس </a>
+                        </div>
+                    </details>
 
-                <details class="group">
-                    <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-blue-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
-                        <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
-                        <span>تحليل نظم المعلومات</span>
-                    </summary>
-                    <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
-                        <a href="#" onclick="alert('عفوا لا توجد فيديوهات متاحة لهذه المادة ')" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الأول</a>
-                        <a href="#" onclick="alert('عفوا لا توجد فيديوهات متاحة لهذه المادة حالياً')" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الثاني</a>
-                    </div>
-                </details>
+                    <details class="group">
+                        <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-blue-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
+                            <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
+                            <span>تحليل نظم المعلومات</span>
+                        </summary>
+                        <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
+                            <a href="#" onclick="alert('عفوا لا توجد فيديوهات متاحة لهذه المادة ')" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الأول</a>
+                            <a href="#" onclick="alert('عفوا لا توجد فيديوهات متاحة لهذه المادة حالياً')" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الثاني</a>
+                        </div>
+                    </details>
 
-                <details class="group">
-                    <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-blue-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
-                        <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
-                        <span>التجاره الالكترونيه</span>
-                    </summary>
-                    <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
-                        <a href="https://youtu.be/XxfStrVGGWg?si=VwbOv8Ai2tjuFC0k" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5"> عملي لغه PHP</a>
-                    </div>
-                </details>
+                    <details class="group">
+                        <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-blue-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
+                            <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
+                            <span>التجاره الالكترونيه</span>
+                        </summary>
+                        <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
+                            <a href="https://youtu.be/XxfStrVGGWg?si=VwbOv8Ai2tjuFC0k" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5"> عملي لغه PHP</a>
+                        </div>
+                    </details>
 
-                <details class="group">
-                    <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-blue-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
-                        <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
-                        <span>محاسبة الضرائب</span>
-                    </summary>
-                    <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
-                        <a href="https://youtu.be/FRtYbqi3QVE?si=DCEw-nkhXUHxtDeJ" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الأول</a>
-                        <a href="https://youtu.be/nMLyfFBJM8Y?si=Vk3Z4pOAxY13yR_z" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل التاني</a>
-                        <a href="https://youtu.be/Q4GOglU3a_U?si=enupryOp1Toeai9M" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل التالت</a>
-                        <a href="https://youtu.be/cCEN-tRhcL0?si=ZiPug3_sDhP_lWVu" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5"> تكمله الفصل التالت</a>
-                    </div>
-                </details>
+                    <details class="group">
+                        <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-blue-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
+                            <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
+                            <span>محاسبة الضرائب</span>
+                        </summary>
+                        <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
+                            <a href="https://youtu.be/FRtYbqi3QVE?si=DCEw-nkhXUHxtDeJ" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الأول</a>
+                            <a href="https://youtu.be/nMLyfFBJM8Y?si=Vk3Z4pOAxY13yR_z" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل التاني</a>
+                            <a href="https://youtu.be/Q4GOglU3a_U?si=enupryOp1Toeai9M" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل التالت</a>
+                            <a href="https://youtu.be/cCEN-tRhcL0?si=ZiPug3_sDhP_lWVu" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5"> تكمله الفصل التالت</a>
+                        </div>
+                    </details>
 
-                <details class="group">
-                    <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-blue-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
-                        <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
-                        <span>دراسات اداريه بلغه الانجليزيه</span>
-                    </summary>
-                    <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
-                        <a href="#" onclick="alert('عفوا لا توجد فيديوهات متاحة لهذه المادة حالياً')" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الأول</a>
-                    </div>
-                </details>
+                    <details class="group">
+                        <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-blue-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
+                            <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
+                            <span>دراسات اداريه بلغه الانجليزيه</span>
+                        </summary>
+                        <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
+                            <a href="#" onclick="alert('عفوا لا توجد فيديوهات متاحة لهذه المادة حالياً')" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الأول</a>
+                        </div>
+                    </details>
+                </div>
             </div>
-        </div>
 
-        <div class="space-y-6">
-            <h2 class="text-xl font-bold text-orange-400 mb-4 text-center flex items-center justify-center gap-2 italic">
-                <i class="fas fa-sun"></i> الترم الثاني
-            </h2>
-            <div class="bg-[#161b2c] border border-gray-800 rounded-3xl p-6 shadow-2xl space-y-3">
-                
-                <details class="group">
-                    <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-orange-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
-                        <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
-                        <span>تصميم نظم معلومات</span>
-                    </summary>
-                    <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
-                        <a href="https://youtu.be/-JicDJWljPM?si=PrXrdZ1A-l72jK59" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">مخطط class diagram , profile diagram</a>
-                        <a href="https://youtu.be/H8fE7pYf4S4?si=d72lWehjF_LoH1wO" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">مخطط use case diagram , package diagram</a>
-                          <a href="https://youtu.be/IOD5gyss2W8?si=fcwjlfxYkJkRm-JI" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">مخطط , state digram , sequance digram , activity digram</a>
-                          <a href="https://youtu.be/Jj70erlZoOw?si=iBCdFJK5-mNuUBWU" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل التاني والتالت والرابع جزء د/ مفرح كااامل</a>
-                          <a href="https://youtu.be/e_3j9wPATOI?si=wuxoJljGX_sheA-W" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الخامس والسادس والسابع جزء د / محمد </a>
-                           <a href="https://youtu.be/eX4BsN4djCY?si=8bd8t1DruwxotkFs" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الثامن والتاسع والعاشر جزء د / محمد </a>
-                           <a href="https://drive.google.com/file/d/14QYwyJoIUYKId6c3i7ybtWnBvWvJfGOJ/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">bdf ملخص المنهج</a>
+            <div class="space-y-6">
+                <h2 class="text-xl font-bold text-orange-400 mb-4 text-center flex items-center justify-center gap-2 italic">
+                    <i class="fas fa-sun"></i> الترم الثاني
+                </h2>
+                <div class="bg-[#161b2c] border border-gray-800 rounded-3xl p-6 shadow-2xl space-y-3">
+                    
+                    <details class="group">
+                        <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-orange-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
+                            <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
+                            <span>تصميم نظم معلومات</span>
+                        </summary>
+                        <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
+                            <a href="https://youtu.be/-JicDJWljPM?si=PrXrdZ1A-l72jK59" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">مخطط class diagram , profile diagram</a>
+                            <a href="https://youtu.be/H8fE7pYf4S4?si=d72lWehjF_LoH1wO" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">مخطط use case diagram , package diagram</a>
+                            <a href="https://youtu.be/IOD5gyss2W8?si=fcwjlfxYkJkRm-JI" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">مخطط , state digram , sequance digram , activity digram</a>
+                            <a href="https://youtu.be/Jj70erlZoOw?si=iBCdFJK5-mNuUBWU" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل التاني والتالت والرابع جزء د/ مفرح كااامل</a>
+                            <a href="https://youtu.be/e_3j9wPATOI?si=wuxoJljGX_sheA-W" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الخامس والسادس والسابع جزء د / محمد </a>
+                            <a href="https://youtu.be/eX4BsN4djCY?si=8bd8t1DruwxotkFs" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الثامن والتاسع والعاشر جزء د / محمد </a>
+                            <a href="https://drive.google.com/file/d/14QYwyJoIUYKId6c3i7ybtWnBvWvJfGOJ/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">bdf ملخص المنهج</a>
                             <a href="https://drive.google.com/file/d/1sBMoUDce_-3Q6nYoLr82B3wp78GZxrEr/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">كويزات 2026</a>
-                             <a href="#" onclick="alert('عفوا لا توجد امتحانات متاحة لهذه المادة ')" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">امتحان الكتروني مطرشم نظري فقط</a>
-                              <a href="#" onclick="alert('عفوا لا توجد امتحانات متاحة لهذه المادة ')" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">امتحان الكتروني مطرشم عملي فقط</a>
-                    </div>
-                </details>
-                <details class="group">
-                    <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-orange-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
-                        <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
-                        <span>تصميم مواقع ويب</span>
-                    </summary>
-                    <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
-                       <a href="https://youtu.be/tvKKad7CgDY?si=kctTwMMA5PCiJqty" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الجزء العملي لغه html , css </a>
-                       <a href="https://drive.google.com/file/d/1iW7y4Pr0T48NdFllyS5_kIMEpiATcTz5/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الجزء العملي </a>
-                         <a href="https://youtu.be/5hPYtbACgJA?si=y82nCxQRcIyiF8pA" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الأول</a>
-                           <a href="https://youtu.be/WMLj8GRcXnk?si=EkjwRJ29RFEEgw3X" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل التاني</a>
-                             <a href="https://youtu.be/em-KEu0oLcs?si=Ka7-Lv7_JCheMVDO" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل التالت</a>
-                              <a href="https://drive.google.com/file/d/1kX7SkLM-n4Npxhpg48mKa9VoYSMaSoKf/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">bdf ملخص النظري</a>
-                             <a href="https://youtu.be/6IH8NdX5aUw?si=0mhv-peTaL1YVf_o" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الرابع عملي لغه html , css , php</a>
-                             <a href="https://drive.google.com/file/d/19vgo8gIbL2avdUZ5DXx-RJ-_uMIovVZ2/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">bdf ملخص العملي</a>
-                             <a href="https://drive.google.com/file/d/1cRvSTYqJ4Wd5aWvrDdEA5ihd53Wn3Jay/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">كويزات 2026 السنادي</a>
-                             <a href="#" onclick="alert('قولتلك الامتحان ده محطوط في الامتحان الالكتروني حلو واسكت بقي ')" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">امتحان فاينل السنه الي فاتت 2025</a>
-                              <a href="https://forms.gle/d8ZLRhFLdigPrS8JA" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">اخبار الكتروني مطرشم عملي فقط</a>
-                               <a href="https://forms.gle/JKm4S4BLetdVpFWH7" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">اخبار الكتروني مطرشم نظري فقط</a>
-                            
-                </details>
+                            <a href="#" onclick="alert('عفوا لا توجد امتحانات متاحة لهذه المادة ')" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">امتحان الكتروني مطرشم نظري فقط</a>
+                            <a href="#" onclick="alert('عفوا لا توجد امتحانات متاحة لهذه المادة ')" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">امتحان الكتروني مطرشم عملي فقط</a>
+                        </div>
+                    </details>
 
-                <details class="group">
-                    <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-orange-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
-                        <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
-                        <span>محاسبة التكاليف</span>
-                    </summary>
-                    <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
-                        <a href="https://youtu.be/pRZIKQNKqik?si=qsQFDZKDDKCJYkDJ" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الأول</a>
-                         <a href="https://drive.google.com/file/d/1Hzy0hrUka4Ahg9Ay0k92qJSIprRoDbMM/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل الاول</a>
-                        <a href="https://youtu.be/i046UNGgRjY?si=Bb6w6OuRszfWW-4J" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل التاني</a>
-                          <a href="https://drive.google.com/file/d/1f8mTI54lQP7Ec132eOZu9dgpIitN2zh3/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل التاني</a>
-                        <a href="https://youtu.be/vDmSuszJqv4?si=VDK1lwvsL7tRSGGT" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل التالت</a>
-                        <a href="https://drive.google.com/file/d/1KPVdotO2-XIhIrT_vrYRF0746jdGo4Po/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل التالت</a>
-                        <a href="https://youtu.be/gQfxE5J1OdU?si=kAtd6BEYBj8IOXdr" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الرابع</a>
-                             <a href="https://drive.google.com/file/d/1zXXdMYwrBmx2VaSU8cF_BV9OpmS4_47f/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل الرابع  </a>
-                         <a href="https://youtu.be/hfn4gp_TDAk?si=oZC_mR6nTaCXW1fj" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الخامس</a>
-                         <a href="https://drive.google.com/file/d/1mBCKxexzQZQwjx3bkdObOb2TIVZztRs7/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل الخامس</a>
-                         <a href="https://youtu.be/7TqmSyGuM1I?si=N9LibF-XxEINAXFm" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل السادس الجزء الاول</a>
-                         <a href="https://youtu.be/Z3u3ZLT1mEk?si=ZvTnjVTCwb8pdXCg" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل  السادس الجزء الثاني</a>
-                          <a href="https://drive.google.com/file/d/1apNkR1x4Uqd_jm-Q5lyA8uiByFOrLRJI/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل السادس</a>
-                          <a href="https://youtu.be/2W17I8j_7G0?si=jyTbx6lWliz_QqIq" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل السابع</a>
-                          <a href="https://docs.google.com/document/d/1-kbsRXq69PbImQk4y8ey2TNld1hAkJXcC6sL5tmH3C0/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل السابع</a>
-                           <a href="https://drive.google.com/file/d/17wuQ1sIT0lzNKuJ4KgAboAY5oVnCKo-9/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">امتحان فاينل السنه الي فاتت 2025</a>
+                    <details class="group">
+                        <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-orange-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
+                            <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
+                            <span>تصميم مواقع ويب</span>
+                        </summary>
+                        <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
+                            <a href="https://youtu.be/tvKKad7CgDY?si=kctTwMMA5PCiJqty" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الجزء العملي لغه html , css </a>
+                            <a href="https://drive.google.com/file/d/1iW7y4Pr0T48NdFllyS5_kIMEpiATcTz5/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الجزء العملي </a>
+                            <a href="https://youtu.be/5hPYtbACgJA?si=y82nCxQRcIyiF8pA" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الأول</a>
+                            <a href="https://youtu.be/WMLj8GRcXnk?si=EkjwRJ29RFEEgw3X" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل التاني</a>
+                            <a href="https://youtu.be/em-KEu0oLcs?si=Ka7-Lv7_JCheMVDO" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل التالت</a>
+                            <a href="https://drive.google.com/file/d/1kX7SkLM-n4Npxhpg48mKa9VoYSMaSoKf/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">bdf ملخص النظري</a>
+                            <a href="https://youtu.be/6IH8NdX5aUw?si=0mhv-peTaL1YVf_o" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الرابع عملي لغه html , css , php</a>
+                            <a href="https://drive.google.com/file/d/19vgo8gIbL2avdUZ5DXx-RJ-_uMIovVZ2/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">bdf ملخص العملي</a>
+                            <a href="https://drive.google.com/file/d/1cRvSTYqJ4Wd5aWvrDdEA5ihd53Wn3Jay/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">كويزات 2026 السنادي</a>
+                            <a href="#" onclick="alert('قولتلك الامتحان ده محطوط في الامتحان الالكتروني حلو واسكت بقي ')" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">امتحان فاينل السنه الي فاتت 2025</a>
+                            <a href="https://forms.gle/d8ZLRhFLdigPrS8JA" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">اخبار الكتروني مطرشم عملي فقط</a>
+                            <a href="https://forms.gle/JKm4S4BLetdVpFWH7" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">اخبار الكتروني مطرشم نظري فقط</a>
+                        </div>
+                    </details>
+
+                    <details class="group">
+                        <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-orange-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
+                            <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
+                            <span>محاسبة التكاليف</span>
+                        </summary>
+                        <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
+                            <a href="https://youtu.be/pRZIKQNKqik?si=qsQFDZKDDKCJYkDJ" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الأول</a>
+                            <a href="https://drive.google.com/file/d/1Hzy0hrUka4Ahg9Ay0k92qJSIprRoDbMM/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل الاول</a>
+                            <a href="https://youtu.be/i046UNGgRjY?si=Bb6w6OuRszfWW-4J" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل التاني</a>
+                            <a href="https://drive.google.com/file/d/1f8mTI54lQP7Ec132eOZu9dgpIitN2zh3/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل التاني</a>
+                            <a href="https://youtu.be/vDmSuszJqv4?si=VDK1lwvsL7tRSGGT" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل التالت</a>
+                            <a href="https://drive.google.com/file/d/1KPVdotO2-XIhIrT_vrYRF0746jdGo4Po/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل التالت</a>
+                            <a href="https://youtu.be/gQfxE5J1OdU?si=kAtd6BEYBj8IOXdr" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الرابع</a>
+                            <a href="https://drive.google.com/file/d/1zXXdMYwrBmx2VaSU8cF_BV9OpmS4_47f/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل الرابع  </a>
+                            <a href="https://youtu.be/hfn4gp_TDAk?si=oZC_mR6nTaCXW1fj" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الخامس</a>
+                            <a href="https://drive.google.com/file/d/1mBCKxexzQZQwjx3bkdObOb2TIVZztRs7/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل الخامس</a>
+                            <a href="https://youtu.be/7TqmSyGuM1I?si=N9LibF-XxEINAXFm" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل السادس الجزء الاول</a>
+                            <a href="https://youtu.be/Z3u3ZLT1mEk?si=ZvTnjVTCwb8pdXCg" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل  السادس الجزء الثاني</a>
+                            <a href="https://drive.google.com/file/d/1apNkR1x4Uqd_jm-Q5lyA8uiByFOrLRJI/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل السادس</a>
+                            <a href="https://youtu.be/2W17I8j_7G0?si=jyTbx6lWliz_QqIq" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">الفصل السابع</a>
+                            <a href="https://docs.google.com/document/d/1-kbsRXq69PbImQk4y8ey2TNld1hAkJXcC6sL5tmH3C0/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل السابع</a>
+                            <a href="https://drive.google.com/file/d/17wuQ1sIT0lzNKuJ4KgAboAY5oVnCKo-9/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">امتحان فاينل السنه الي فاتت 2025</a>
                             <a href="https://docs.google.com/forms/d/e/1FAIpQLSfs0PC5N2857v3BtDg6Xy4bHLOZOU1DHBmUcOcqS225pTIcew/viewform?usp=publish-editor" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">اختبار الكتروني مطرشم عملي فقط</a>
-                             <a href="https://docs.google.com/forms/d/e/1FAIpQLSfSlpmLcHNH5yIAiyV73verUJEfiNEakdpFQffTF0jPD424aQ/viewform?usp=publish-editor" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">اختبار الكتروني مطرشم نظري فقط</a>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfSlpmLcHNH5yIAiyV73verUJEfiNEakdpFQffTF0jPD424aQ/viewform?usp=publish-editor" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">اختبار الكتروني مطرشم نظري فقط</a>
+                        </div>
+                    </details>
 
-                    </div>
-                </details>
+                    <details class="group">
+                        <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-orange-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
+                            <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
+                            <span>اقتصاد كلي</span>
+                        </summary>
+                        <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
+                            <a href="https://docs.google.com/document/d/1Z5VV79IKlijXvbD_yR0Dn-NawFTVggdmSBOThPdFeQ4/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل الاول</a>
+                            <a href="https://docs.google.com/document/d/1aCaB_7Q6hxfPVHenrvlcJ6uyA4UNylnO-KOpWfv856U/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل التاني</a>
+                            <a href="https://docs.google.com/document/d/1aK0SRY5AASziXINd20Dh48nIxh6rO27HwG-1levHIq8/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل التالت</a>
+                            <a href="https://docs.google.com/document/d/1aowCjmaPAD9-2v3UFV1n545dbMyJj4VC0ITIs7-3Rnw/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل الرابع</a>
+                            <a href="https://docs.google.com/document/d/1cO_E-JdMvNxml3D3uMUgqQMioNR_mmrALDhXxFa-qYo/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل الخامس هااااام جدااااا</a>
+                            <a href="https://docs.google.com/document/d/1ccAtBuhgOY0Ac2n2gGS_a-6w0PBbBVb1T3iicTnExjA/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل السادس هااااام جدااااا</a>
+                            <a href="https://drive.google.com/file/d/1uWua6EBEMAGwTHFOLDbDq_YBeAjvVYsx/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">كويزات 2026</a>
+                            <a href="https://docs.google.com/document/d/1d6z4sJj6p-BrSluN1Da9qlID2i7_Jn5ppuI-DIhq4PE/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل التاسع</a>
+                            <a href="https://docs.google.com/document/d/1d8e_iaxa00XkR603ubRKDFqVLp2BL0DPwKTeGphWptM/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل العاشر</a>
+                            <a href="https://drive.google.com/file/d/1tEyYtNx2R22mayb5ey2Ld6LTl5pFaj2S/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">bdf ملخص المنهج كامل</a>
+                            <a href="https://drive.google.com/file/d/1GRTbVm8U1-srYzH36VnYiRoilt9R_w2H/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">bdf اسئله ع الفصل التالت والرابع والتاسع والعاشر </a>
+                            <a href="https://forms.gle/qtQQzQMW3Lpiq4G66" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">اخبار الكتروني مظرشم جزء الميد فقط الاول + التاني </a>
+                        </div>
+                    </details>
 
-                <details class="group">
-                    <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-orange-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
-                        <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
-                        <span>اقتصاد كلي</span>
-                    </summary>
-                    <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
-                        <a href="https://docs.google.com/document/d/1Z5VV79IKlijXvbD_yR0Dn-NawFTVggdmSBOThPdFeQ4/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل الاول</a>
-                         <a href="https://docs.google.com/document/d/1aCaB_7Q6hxfPVHenrvlcJ6uyA4UNylnO-KOpWfv856U/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل التاني</a>
-                         <a href="https://docs.google.com/document/d/1aK0SRY5AASziXINd20Dh48nIxh6rO27HwG-1levHIq8/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل التالت</a>
-                         <a href="https://docs.google.com/document/d/1aowCjmaPAD9-2v3UFV1n545dbMyJj4VC0ITIs7-3Rnw/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل الرابع</a>
-                         <a href="https://docs.google.com/document/d/1cO_E-JdMvNxml3D3uMUgqQMioNR_mmrALDhXxFa-qYo/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل الخامس هااااام جدااااا</a>
-                         <a href="https://docs.google.com/document/d/1ccAtBuhgOY0Ac2n2gGS_a-6w0PBbBVb1T3iicTnExjA/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل السادس هااااام جدااااا</a>
-                        <a href="https://drive.google.com/file/d/1uWua6EBEMAGwTHFOLDbDq_YBeAjvVYsx/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">كويزات 2026</a>
-                        <a href="https://docs.google.com/document/d/1d6z4sJj6p-BrSluN1Da9qlID2i7_Jn5ppuI-DIhq4PE/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل التاسع</a>
-                        <a href="https://docs.google.com/document/d/1d8e_iaxa00XkR603ubRKDFqVLp2BL0DPwKTeGphWptM/edit?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf الفصل العاشر</a>
-                         <a href="https://drive.google.com/file/d/1tEyYtNx2R22mayb5ey2Ld6LTl5pFaj2S/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">bdf ملخص المنهج كامل</a>
-                         <a href="https://drive.google.com/file/d/1GRTbVm8U1-srYzH36VnYiRoilt9R_w2H/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">bdf اسئله ع الفصل التالت والرابع والتاسع والعاشر </a>
-                          <a href="https://forms.gle/qtQQzQMW3Lpiq4G66" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">اخبار الكتروني مظرشم جزء الميد فقط الاول + التاني </a>
-                    </div>
-                </details>
+                    <details class="group">
+                        <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-orange-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
+                            <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
+                            <span>إدارة مشتريات ومخازن</span>
+                        </summary>
+                        <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
+                            <a href="https://youtu.be/fqtH8CWGjQg?si=H2S-O7WWR5rRZ8lm" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">شرح مسائل الفصل الرابع والعاشر</a>
+                            <a href="https://drive.google.com/file/d/12x08MMdi8rw2_ODw-nI9LxW8HUpY6I8G/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf ملخص للمسائل</a>
+                            <a href="https://drive.google.com/file/d/1rfUZUEuH0pde-aE-wrsI5phuEvo7nGDp/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf ملخص النظري</a>
+                            <a href="https://drive.google.com/file/d/1z_rj5_df3S3-4o1km7H4-fXul6e3DCZC/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5"> كويزات 2026</a>
+                            <a href="https://forms.gle/x6rcj3LdtebYMZry9" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">اختبار الكتروني مطرشم نظري فقط</a>
+                            <a href="https://forms.gle/6SD9ZHqMLEdFnN7w9" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">اختبار الكتروني مطرشم عملي فقط</a>
+                        </div>
+                    </details>
 
-                <details class="group">
-                    <summary class="p-4 bg-gray-800/50 rounded-xl hover:bg-orange-600 transition text-white flex justify-between items-center cursor-pointer list-none appearance-none">
-                        <i class="fas fa-chevron-down text-xs transition-transform group-open:rotate-180 opacity-50"></i>
-                        <span>إدارة مشتريات ومخازن</span>
-                    </summary>
-                    <div class="flex flex-col gap-2 mt-2 pr-4 pb-2">
-                        <a href="https://youtu.be/fqtH8CWGjQg?si=H2S-O7WWR5rRZ8lm" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">شرح مسائل الفصل الرابع والعاشر</a>
-                        <a href="https://drive.google.com/file/d/12x08MMdi8rw2_ODw-nI9LxW8HUpY6I8G/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf ملخص للمسائل</a>
-                         <a href="https://drive.google.com/file/d/1rfUZUEuH0pde-aE-wrsI5phuEvo7nGDp/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5">bdf ملخص النظري</a>
-                         <a href="https://drive.google.com/file/d/1z_rj5_df3S3-4o1km7H4-fXul6e3DCZC/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-orange-600/40 transition text-sm text-white no-underline border border-white/5"> كويزات 2026</a>
-                          <a href="https://forms.gle/x6rcj3LdtebYMZry9" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">اختبار الكتروني مطرشم نظري فقط</a>
-                           <a href="https://forms.gle/6SD9ZHqMLEdFnN7w9" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">اختبار الكتروني مطرشم عملي فقط</a>
-                    </div>
-                </details>
-
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-</div>
-</body>
-<script>
-    document.addEventListener("DOMContentLoaded", function() {
-        // حط هنا يوزر قناتك الحقيقي مكان SeifAcademy
-        const channelHandle = "https://youtube.com/@seifhatem-o3g?si=ODARi7IP8H1_y1bS"; 
+    <script>
+        function renderWatermark() {
+            const layer = document.getElementById('watermarkLayer');
+            if (!layer) return;
 
-        if (localStorage.getItem("youtube_subscribed") === "true") {
-            return; 
+            const studentNumber =
+                localStorage.getItem('studentPhone') ||
+                localStorage.getItem('userPhone') ||
+                localStorage.getItem('phone') ||
+                '01016054679';
+
+            layer.innerHTML = '';
+            const count = 36;
+            for (let i = 0; i < count; i++) {
+                const item = document.createElement('div');
+                item.className = 'watermark-item';
+                item.textContent = studentNumber;
+                layer.appendChild(item);
+            }
         }
 
-        const iframes = document.querySelectorAll("iframe");
+        renderWatermark();
+        window.addEventListener('resize', renderWatermark);
 
-        iframes.forEach((iframe, index) => {
-            if (iframe.src.includes("youtube.com") || iframe.src.includes("youtu.be")) {
-                
-                const wrapper = document.createElement("div");
-                wrapper.className = "video-wrapper-locked";
-                iframe.parentNode.insertBefore(wrapper, iframe);
-                wrapper.appendChild(iframe);
+        document.addEventListener("DOMContentLoaded", function() {
+            // حط هنا يوزر قناتك الحقيقي مكان SeifAcademy
+            const channelHandle = "https://youtube.com/@seifhatem-o3g?si=ODARi7IP8H1_y1bS"; 
 
-                const overlay = document.createElement("div");
-                overlay.className = "dynamic-video-overlay";
-                overlay.id = "overlay-" + index;
-                
-                overlay.innerHTML = `
-                    <div class="dynamic-lock-content">
-                        <div style="font-size: 40px; margin-bottom: 5px;">🔒</div>
-                        <h3>المحتوى مقفل للمشتركين!</h3>
-                        <p>اشترك في قناة دكتور سيف لتفعيل الشرح فوراً</p>
-                        <button class="dynamic-sub-btn" onclick="magicUnlock('${channelHandle}')">إشترك وافتح كل الفيديوهات 🚀</button>
-                    </div>
-                `;
-                
-                wrapper.appendChild(overlay);
+            if (localStorage.getItem("youtube_subscribed") === "true") {
+                return; 
             }
-        });
-    });
 
-    function magicUnlock(channelHandle) {
-        let channelUrl = "https://www.youtube.com/" + channelHandle + "?sub_confirmation=1";
-        window.open(channelUrl, '_blank');
+            const iframes = document.querySelectorAll("iframe");
 
-        localStorage.setItem("youtube_subscribed", "true");
+            iframes.forEach((iframe, index) => {
+                if (iframe.src.includes("youtube.com") || iframe.src.includes("youtu.be")) {
+                    
+                    const wrapper = document.createElement("div");
+                    wrapper.className = "video-wrapper-locked";
+                    iframe.parentNode.insertBefore(wrapper, iframe);
+                    wrapper.appendChild(iframe);
 
-        setTimeout(() => {
-            const overlays = document.querySelectorAll(".dynamic-video-overlay");
-            overlays.forEach(overlay => {
-                overlay.style.opacity = "0";
-                setTimeout(() => {
-                    overlay.style.display = "none";
-                }, 400);
+                    const overlay = document.createElement("div");
+                    overlay.className = "dynamic-video-overlay";
+                    overlay.id = "overlay-" + index;
+                    
+                    overlay.innerHTML = `
+                        <div class="dynamic-lock-content">
+                            <div style="font-size: 40px; margin-bottom: 5px;">🔒</div>
+                            <h3>المحتوى مقفل للمشتركين!</h3>
+                            <p>اشترك في قناة دكتور سيف لتفعيل الشرح فوراً</p>
+                            <button class="dynamic-sub-btn" onclick="magicUnlock('${channelHandle}')">إشترك وافتح كل الفيديوهات 🚀</button>
+                        </div>
+                    `;
+                    
+                    wrapper.appendChild(overlay);
+                }
             });
-            alert("✅ تم تأكيد خطوة الاشتراك! تم فتح جميع فيديوهات المنهج بنجاح.");
-        }, 1000);
-    }
+        });
+
+        function magicUnlock(channelHandle) {
+            let channelUrl = "https://www.youtube.com/" + channelHandle + "?sub_confirmation=1";
+            window.open(channelUrl, '_blank');
+
+            localStorage.setItem("youtube_subscribed", "true");
+
+            setTimeout(() => {
+                const overlays = document.querySelectorAll(".dynamic-video-overlay");
+                overlays.forEach(overlay => {
+                    overlay.style.opacity = "0";
+                    setTimeout(() => {
+                        overlay.style.display = "none";
+                    }, 400);
+                });
+                alert("✅ تم تأكيد خطوة الاشتراك! تم فتح جميع فيديوهات المنهج بنجاح.");
+            }, 1000);
+        }
     </script>
+</body>
 </html>
