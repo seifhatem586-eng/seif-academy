@@ -14,7 +14,7 @@
             pointer-events: none;
             overflow: hidden;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
             gap: 48px;
             padding: 30px;
             opacity: 0.14;
@@ -25,12 +25,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 700;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
             color: #cbd5e1;
             transform: rotate(-25deg);
             white-space: nowrap;
+            direction: ltr;
         }
     </style>
 </head>
@@ -241,22 +242,38 @@
     </div>
 
     <script>
-        function renderWatermark() {
-            const layer = document.getElementById('watermarkLayer');
-            if (!layer) return;
-
+        function getEnglishWatermarkLabel() {
             const studentNumber =
+                sessionStorage.getItem('userPhone') ||
                 localStorage.getItem('studentPhone') ||
                 localStorage.getItem('userPhone') ||
                 localStorage.getItem('phone') ||
                 '01016054679';
+
+            const rawName =
+                sessionStorage.getItem('userName') ||
+                localStorage.getItem('studentName') ||
+                localStorage.getItem('registered_student_name') ||
+                '';
+
+            const englishOnlyName = rawName.replace(/[^A-Za-z\s]/g, '').trim().replace(/\s+/g, ' ');
+            const finalName = englishOnlyName || 'Student';
+
+            return `${finalName} - ${studentNumber}`;
+        }
+
+        function renderWatermark() {
+            const layer = document.getElementById('watermarkLayer');
+            if (!layer) return;
+
+            const watermarkLabel = getEnglishWatermarkLabel();
 
             layer.innerHTML = '';
             const count = 36;
             for (let i = 0; i < count; i++) {
                 const item = document.createElement('div');
                 item.className = 'watermark-item';
-                item.textContent = studentNumber;
+                item.textContent = watermarkLabel;
                 layer.appendChild(item);
             }
         }
