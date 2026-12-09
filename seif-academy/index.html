@@ -602,7 +602,6 @@ input:focus {
     function isValidRealEnglishName(name) {
         const clean = normalizeEnglishName(name);
 
-        // حروف إنجليزية ومسافات فقط (بدون عربي أو أرقام أو رموز)
         if (!/^[A-Za-z]+(?: [A-Za-z]+)+$/.test(clean)) {
             return { valid: false, reason: "برجاء كتابة الاسم الحقيقي باللغة الإنجليزية فقط (الاسم الأول واسم العائلة على الأقل)." };
         }
@@ -617,7 +616,6 @@ input:focus {
         for (const word of words) {
             const lower = word.toLowerCase();
 
-            // طول الكلمة لازم يكون منطقي (على الأقل حرفين، والكلمات القصيرة جداً ممنوع تكون عشوائية)
             if (lower.length < 2) {
                 return { valid: false, reason: "برجاء كتابة اسم حقيقي واضح وليس حروفاً مفردة." };
             }
@@ -626,17 +624,14 @@ input:focus {
                 return { valid: false, reason: "الاسم المدخل غير حقيقي، برجاء كتابة اسمك الحقيقي باللغة الإنجليزية." };
             }
 
-            // منع تكرار نفس الحرف 3 مرات ورا بعض زي aaa أو eee أو nnn
             if (/(.)\1{2,}/i.test(lower)) {
                 return { valid: false, reason: "الاسم يحتوي على حروف مكررة بشكل عشوائي، برجاء كتابة اسم حقيقي." };
             }
 
-            // منع المقاطع القصيرة المتكررة زي nanana أو tntn أو abab
             if (/^([a-z]{1,2})\1{1,}$/i.test(lower)) {
                 return { valid: false, reason: "الاسم يبدو عشوائياً أو متكرراً، برجاء كتابة اسم حقيقي باللغة الإنجليزية." };
             }
 
-            // منع الكلمات اللي مفيهاش حروف متحركة خالص (غالباً حروف عشوائية زي bcdf أو tn أو nn)
             if (!/[aeiouy]/i.test(lower)) {
                 return { valid: false, reason: "برجاء كتابة اسم إنجليزي صحيح وحقيقي وليس حروفاً عشوائية." };
             }
@@ -687,7 +682,7 @@ input:focus {
     const bannedUsers = ["01234567890","01155824408","01096197296","01060360234","01026461848","01019818771","01125096828","01014230610","01015172286", "01503157569","01012673175",
     ];
 
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbzE3gS54YXMfmPNpYXYsQOECjYmb_q1xzMRTzTyGYOHhHnu1Vby1vNxFQcC6QVk2zYOAg/exec';
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbwYXinR0ezhvP-EkrJUU4HqUi7_hUAWKJsEoewC4cpHVIDJDw7nWMZkSpEZhrzW50b2ZQ/exec';
 
     async function login() {
         let rawName = document.getElementById("studentName").value;
@@ -750,12 +745,12 @@ input:focus {
             fetch(scriptURL, {
                 method: 'POST',
                 mode: 'no-cors',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: new URLSearchParams({
-                    'p': inputPhoneNumber,
-                    'n': englishName,
-                    'd': date,
-                    'a': `🚨 محاولة اختراق: دخول برقم طالب آخر! (الرقم الأصلي للجهاز: ${savedNumber})`
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: englishName,
+                    phone: inputPhoneNumber,
+                    date: date,
+                    status: `🚨 محاولة اختراق: دخول برقم طالب آخر! (الرقم الأصلي للجهاز: ${savedNumber})`
                 })
             });
             triggerBlockScreen();
@@ -811,19 +806,21 @@ input:focus {
     function closeNav() { document.getElementById("mySidebar").style.width = "0"; }
 
     function recordAttendance() {
-        let userPhone = sessionStorage.getItem('userPhone') || "طالب مسجل"; 
-        let userName = sessionStorage.getItem('userName') || localStorage.getItem('studentName') || "";
+        let userPhone = sessionStorage.getItem('userPhone') || localStorage.getItem('studentPhone') || "طالب مسجل"; 
+        let userName = sessionStorage.getItem('userName') || localStorage.getItem('studentName') || "Student";
         const date = new Date().toLocaleString('ar-EG');
 
         const data = {
-            phone: userPhone,
             name: userName,
-            date: date
+            phone: userPhone,
+            date: date,
+            status: "تم التسجيل"
         };
 
         fetch(scriptURL, {
             method: 'POST',
-            mode: 'no-cors', 
+            mode: 'no-cors',
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data)
         }).then(() => {
             sessionStorage.setItem('attended', 'true'); 
@@ -868,19 +865,21 @@ input:focus {
     });
 
     function reportMobileViolation() {
-        let userPhone = sessionStorage.getItem('userPhone') || "طالب غير مسجل"; 
-        let userName = sessionStorage.getItem('userName') || localStorage.getItem('studentName') || "";
+        let userPhone = sessionStorage.getItem('userPhone') || localStorage.getItem('studentPhone') || "طالب غير مسجل"; 
+        let userName = sessionStorage.getItem('userName') || localStorage.getItem('studentName') || "Student";
         const date = new Date().toLocaleString('ar-EG');
 
         const data = {
-            phone: userPhone + (userName ? ` (${userName})` : "") + "⚠️ محاولة تصوير أو خروج من المنصة!",
             name: userName,
-            date: date
+            phone: userPhone,
+            date: date,
+            status: "⚠️ محاولة تصوير أو خروج من المنصة!"
         };
 
         fetch(scriptURL, {
             method: 'POST',
-            mode: 'no-cors', 
+            mode: 'no-cors',
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data)
         });
     }
@@ -988,16 +987,16 @@ input:focus {
         let imageRaw = "";
         let photoStatus = "";
 
-        let webAppUrl = "https://script.google.com/macros/s/-fQPi9jojIfcH8ajlB3qfEWo08iTF_TSkYGKfspLMnu8uctWlXDsTV-y808SQ/exec"; 
+        let webAppUrl = "https://script.google.com/macros/s/AKfycbwYXinR0ezhvP-EkrJUU4HqUi7_hUAWKJsEoewC4cpHVIDJDw7nWMZkSpEZhrzW50b2ZQ/exec";
         
         fetch(webAppUrl, {
             method: "POST",
             mode: "no-cors",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                userName: userName,
-                userPhone: userPhone,
-                dateTime: currentDateTime,
+                name: userName,
+                phone: userPhone,
+                date: currentDateTime,
                 status: status,
                 imageRaw: imageRaw,
                 photoStatus: photoStatus
