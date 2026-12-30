@@ -109,6 +109,10 @@
                                <a href="#" onclick="alert('عفوا لا توجد فيديوهات متاحة لهذه المادة حالياً')" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">الفصل الثاني</a>
                                  <a href="https://youtu.be/0nFN6yVUcls?si=kCEbpQehErCslgDP" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">شرح مجمع للفصول الخامس والسادس والسابع و الثامن و التاسع</a>
                                  <a href="https://drive.google.com/file/d/1BNTmMFMTyHZU9AUByXoAIS7ugYAf9e8s/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">bdf  مجمع الفصول السابقه</a>
+                                 <a href="#" onclick="openProtectedExamPdf('https://drive.google.com/file/d/1wW7ijV8IV87zcTq_EGN5MxINtok7go0A/view?usp=drivesdk'); return false;" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5 flex justify-between items-center">
+                                     <span>bdf ترقيات واستقالات المنظمه</span>
+                                     <i class="fas fa-lock text-amber-400 text-xs"></i>
+                                 </a>
                         </div>
                     </details>
 
@@ -257,7 +261,101 @@
         </div>
     </div>
 
+    <!-- نافذة إدخال كود الامتحان لفتح الملف المقفول -->
+    <div id="examUnlockModal" onclick="if (event.target === this) closeExamUnlockModal();" class="fixed inset-0 bg-black/80 hidden z-[120] flex items-center justify-center p-4">
+        <div class="bg-[#161b2c] border border-gray-700 rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
+            <h3 class="text-xl font-bold text-amber-400">أدخل كود الامتحان</h3>
+            <p class="text-sm text-gray-300 leading-relaxed">
+                ملف <span class="text-white font-bold">bdf ترقيات واستقالات المنظمه</span> مقفول. ارجع للرئيسية واضغط على <span class="text-amber-300 font-bold">كود الامتحانات</span> للحصول على كودك الخاص.
+            </p>
+            <input id="examCodeInput" type="text" placeholder="مثال: EX-A1B2C3" class="w-full px-4 py-3 rounded-xl bg-[#0b0f1a] border border-gray-600 text-white text-center font-mono tracking-widest uppercase focus:outline-none focus:border-amber-400">
+            <p id="examUnlockError" class="text-xs text-red-400 hidden"></p>
+            <div class="flex gap-3 justify-center pt-1">
+                <button type="button" onclick="verifyExamCodeAndOpen()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-sm font-bold transition">فتح الملف</button>
+                <button type="button" onclick="closeExamUnlockModal()" class="px-5 py-2.5 rounded-xl bg-gray-700 hover:bg-gray-600 text-sm font-bold transition">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
     <script>
+        const EXAM_SALT = "0908"; // نفس كلمة السر الموجودة في index.html
+        let pendingProtectedPdfUrl = "";
+
+        function generateStudentExamCode(phone) {
+            const cleanPhone = String(phone || "").replace(/\D/g, "");
+            if (!cleanPhone) return "";
+            const input = `${cleanPhone}:${EXAM_SALT}`;
+            let hash = 2166136261;
+            for (let i = 0; i < input.length; i++) {
+                hash ^= input.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            return "EX-" + (hash >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(0, 6);
+        }
+
+        function getCurrentStudentPhone() {
+            return (
+                sessionStorage.getItem('userPhone') ||
+                localStorage.getItem('studentPhone') ||
+                localStorage.getItem('registered_student_phone') ||
+                localStorage.getItem('userPhone') ||
+                localStorage.getItem('phone') ||
+                ''
+            ).trim();
+        }
+
+        function openProtectedExamPdf(url) {
+            const phone = getCurrentStudentPhone();
+            const errorEl = document.getElementById('examUnlockError');
+            const inputEl = document.getElementById('examCodeInput');
+
+            if (!phone) {
+                alert("يجب تسجيل الدخول برقم الهاتف من الصفحة الرئيسية أولاً.");
+                return;
+            }
+
+            pendingProtectedPdfUrl = url;
+            inputEl.value = "";
+            errorEl.classList.add('hidden');
+            document.getElementById('examUnlockModal').classList.remove('hidden');
+            setTimeout(() => inputEl.focus(), 50);
+        }
+
+        function closeExamUnlockModal() {
+            pendingProtectedPdfUrl = "";
+            document.getElementById('examUnlockModal').classList.add('hidden');
+        }
+
+        function verifyExamCodeAndOpen() {
+            const phone = getCurrentStudentPhone();
+            const expectedCode = generateStudentExamCode(phone);
+            const enteredCode = document.getElementById('examCodeInput').value.trim().toUpperCase();
+            const errorEl = document.getElementById('examUnlockError');
+
+            if (!enteredCode) {
+                errorEl.textContent = "برجاء إدخال كود الامتحان أولاً.";
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            if (enteredCode !== expectedCode) {
+                errorEl.textContent = "الكود غير صحيح أو لا يطابق رقم هاتفك المسجل.";
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            const targetUrl = pendingProtectedPdfUrl;
+            closeExamUnlockModal();
+            window.open(targetUrl, "_blank", "noopener,noreferrer");
+        }
+
+        document.getElementById('examCodeInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                verifyExamCodeAndOpen();
+            }
+        });
+
         function getEnglishWatermarkLabel() {
             const studentNumber =
                 sessionStorage.getItem('userPhone') ||
