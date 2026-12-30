@@ -514,6 +514,68 @@ input:focus {
     from { transform: scale(0.8); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
 }
+
+/* نافذة كود الامتحانات */
+#examCodeModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+    z-index: 1000000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.exam-modal-card {
+    background: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    max-width: 380px;
+    width: 100%;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    animation: alertScale 0.25s ease-out;
+}
+.exam-code-box {
+    margin: 16px 0;
+    padding: 14px;
+    border-radius: 14px;
+    background: rgba(11, 17, 30, 0.75);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fbbf24;
+    font-family: Consolas, monospace;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    user-select: all;
+}
+.exam-modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 12px;
+}
+.exam-btn-copy {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.exam-btn-close {
+    background: rgba(148, 163, 184, 0.2);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
     </style>
 </head>
 <body>
@@ -532,6 +594,7 @@ input:focus {
     <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
     <a href="#" onclick="goToLogin()"><i class="fas fa-home"></i> الرئيسية</a>
     <a href="#" onclick="recordAttendance()"><i class="fas fa-user-check"></i> رصد غياب</a>
+    <a href="#" onclick="openExamCodeModal(); return false;"><i class="fas fa-key"></i> كود الامتحانات</a>
     <a href="#" onclick="openSurvey(); return false;"><i class="fas fa-poll"></i> الاستبيان الأكاديمي</a>
     <a href="#"><i class="fas fa-user-circle"></i> حسابي</a>
     <a href="#" onclick="checkBeforeAccess('level5.html')"><i class="fas fa-book"></i> المناهج</a>
@@ -586,7 +649,83 @@ input:focus {
     </div>
 </div>
 
+<!-- نافذة كود الامتحانات -->
+<div id="examCodeModal" onclick="if (event.target === this) closeExamCodeModal();">
+    <div class="exam-modal-card">
+        <h3 style="margin: 0 0 8px 0; color: #fbbf24;">كود الامتحان الخاص بك</h3>
+        <p id="examCodeMeta" style="margin: 0; font-size: 13px; color: var(--text-muted);"></p>
+        <div id="examCodeValue" class="exam-code-box">------</div>
+        <p style="margin: 0; font-size: 12px; color: var(--text-muted); line-height: 1.5;">
+            هذا الكود مرتبط برقم هاتفك فقط لفتح ملفات الـ PDF المقفولة في الفرقة الرابعة.
+        </p>
+        <div class="exam-modal-actions">
+            <button type="button" class="exam-btn-copy" onclick="copyExamCode()">نسخ الكود</button>
+            <button type="button" class="exam-btn-close" onclick="closeExamCodeModal()">إغلاق</button>
+        </div>
+    </div>
+</div>
+
 <script>
+    const EXAM_SALT = "0908"; // غيّرها لكلمة سر خاصة بك واستخدم نفسها في level5.html
+
+    function generateStudentExamCode(phone) {
+        const cleanPhone = String(phone || "").replace(/\D/g, "");
+        if (!cleanPhone) return "";
+        const input = `${cleanPhone}:${EXAM_SALT}`;
+        let hash = 2166136261;
+        for (let i = 0; i < input.length; i++) {
+            hash ^= input.charCodeAt(i);
+            hash = Math.imul(hash, 16777619);
+        }
+        return "EX-" + (hash >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(0, 6);
+    }
+
+    function getCurrentStudentPhone() {
+        return (
+            sessionStorage.getItem("userPhone") ||
+            localStorage.getItem("studentPhone") ||
+            localStorage.getItem("registered_student_phone") ||
+            localStorage.getItem("userPhone") ||
+            localStorage.getItem("phone") ||
+            ""
+        ).trim();
+    }
+
+    function openExamCodeModal() {
+        closeNav();
+        const phone = getCurrentStudentPhone();
+        if (!phone) {
+            showMsg("سجّل دخولك برقم الهاتف أولاً عشان يظهر لك كود الامتحان.");
+            return;
+        }
+        const code = generateStudentExamCode(phone);
+        localStorage.setItem("sab_exam_code", code);
+
+        const studentName =
+            sessionStorage.getItem("userName") ||
+            localStorage.getItem("studentName") ||
+            "Student";
+
+        document.getElementById("examCodeMeta").innerText = `${studentName} — ${phone}`;
+        document.getElementById("examCodeValue").innerText = code;
+        document.getElementById("examCodeModal").style.display = "flex";
+    }
+
+    function closeExamCodeModal() {
+        document.getElementById("examCodeModal").style.display = "none";
+    }
+
+    function copyExamCode() {
+        const code = document.getElementById("examCodeValue").innerText.trim();
+        if (!code) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).catch(() => {});
+        }
+        showMsg("تم نسخ كود الامتحان: " + code);
+    }
+
+    window.getSabExamCodeForPhone = generateStudentExamCode;
+
     function showMsg(message) {
         document.getElementById('custom-alert-message').innerText = message;
         document.getElementById('custom-alert-box').style.display = 'flex';
@@ -659,6 +798,10 @@ input:focus {
         localStorage.setItem('studentPhone', phone);
         localStorage.setItem('studentName', name);
         localStorage.setItem('registered_student_name', name);
+        const examCode = generateStudentExamCode(phone);
+        if (examCode) {
+            localStorage.setItem('sab_exam_code', examCode);
+        }
     }
 
     const users = [,"01096519733", "01024145579", "01557158858", "01090607988", "01278764964", "01055437182", "01555742099", "01080725453", "01272190704", "01128067783", "01025227785", "01096085541", "01551819938", "01118049824", "01112239427", "01013691355", "01559621760", "01094187142", "01096695456", "01032630993", "01080211951", "01062820825", "01201535590", "01015076890", "01021479464", "01030420358", "01069511492", "01099076055", "01029173226", "01203902008", "01005291045", "01115970373", "01098051362", "01064790427", "015503549944","01012938304","01017097218","01281022388","01555791276","01092450818","01014204476","01227890381","01067307824","01021822529","01203971002","01060429507","01018819405","01021328744","01140674611","01094590750","01064088437","01276803931","01090941321","01020965966","01029529073","01098176544","01020508417","01091739543","01050766722","01226784308","01156021347",
@@ -671,7 +814,7 @@ input:focus {
     , "01019684503", "01090828974", "01008901773", "01010822817", "01067182270", "01099441648", "01011047913", "01069177282", "01096486471", "01284655168", "01065362869", "01149213341", "01068291040", "01559173294", "01015541907", "01113534996", "01002148488", "01281022388", "01029091725","01024097772","01022681280","01015305980","01063366584","01210718941","01068517687","01014113723","01027875619","01024908640","01033651769", "01017678227", "01016054679", "01127324780", "01554588159", "01032346454", "01092627331", "01090430372", "01020828609", "01557868063", "01229579779", "01009674239", "01118772651", "01096896424", "01274910604", "01226472681", "01004009034", "01023731162", "01556279610", "01034799972","01223952569","01004212280","01225256415","01558801728","01050101600","01029017985","01006076347","01003674885","01503747487","01069223376","01559090174","01211980941","01032069616","01067956092","01104814372","01013055930","01012948651","01147686568","01063935055",
     ,"01031372272","01060726539","01005690109","01027669705","01017600126","01558830059","01008313903","01030495492","01013392783","01200219495","01019730645","01022591923","01212914472","01000350511","01064526118","01003143090","01009896419","01040857012","01055327570","01021626003","01017329625","01019779834","01017600126","01067715317","01091670196","01032163394","01017600126","01055281800","01143641512","01284811241","01068179847","01028182879","1148821817","01033044479","01116718698","01095079485","01553814260","01029791869","01080628823","01029791869","01024139556","01095772688","01289641059","01286225698","01015503596","01024681234","01021282461","01026038018","01281337828","01066356816","01015043979","01000691844","01119276224","01024524157","0105076722","01062334450","01026873061","01091352139","01026176894","01011398900","01027536482","01096197296","01095675699","01009670748","01018148685","01031812241","01068904169","01282163353","01034810557",
     ,"01556200917 ","01270225514","01556200917","01033642438","01018485011","01002148488","01278697945","01029271033","01092766690","01500771055","01016827131","01557475514","01096504788","01106113229","01092960756","01080543325","01551766354","01014551357","01060427992","01098656530","01274385331","01017983082","01158202276","01017600126","01017600126","01289240323","01023819478","01014783533","01092132751","01289006711","01062561429",
-    ,"01158202276","01023247803","01020693450","01092450818","01142863507","01004273830","01004273830","01001867266","01066547298","01025289438","01032133789","01037319289","01019010551","01032760168","01092960756","01102936226","01146939205","01006076347","01028574745","01060278431","01204522161","01020446380","01098358251","01282054503","01030407937","01009896419","01044766318","01044766318","01044766811","01044766811","01090941321","01102420077",
+    ,"01158202276","01023247803","01020693450","01092450818","01142863507","01004273830","01004273830","01001867266","01066547298","01025289438","01032133789","01037319289","01019010551","01032760168","01092960756","01102936226","01146939205","01006076347","01028574745","01060278431","01204522161","01020446380","01098358251","01282054503","01030407937","01009896419","01044766318","01044766318","01044766811","01044766811",
     ,"01044766811","01066177090","01131542352","01042736810","01006987914","01125096828","01282908126","01501224404","01557470965","01500305117","01155376929","01277914498","01097878392","01029594593","01018190457","01027342494","01009383860","01030615070","01007839338","01226708682","01090792342","01040899054","01035056021","01070136108","01028341947","01000256209","01557591366","01022387186","01118049824","01008009146","01066975648","01014665939","01022193046",
     ,"01013629443","01029382616","01020298514","01555795413","01201821632","01003598719","01026210827","01012442577","01034750214","01112980120","01223538953","01043018963","01017231588","01024331427","01556387405","01030491375","01038861979","01024331427","01037781522","01030625786","01012876195","01070613066","01144535085","01070613066","01030625786","01156968878","01210145227","01142863507","01093274331","01032786798","01097361519","01038689970","01111325789",
     ,"01068179847"];
