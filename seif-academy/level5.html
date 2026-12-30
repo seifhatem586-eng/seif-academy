@@ -111,7 +111,9 @@
                                  <a href="https://drive.google.com/file/d/1BNTmMFMTyHZU9AUByXoAIS7ugYAf9e8s/view?usp=drivesdk" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5">bdf  مجمع الفصول السابقه</a>
                                  <a href="#" onclick="openProtectedExamPdf('https://drive.google.com/file/d/1wW7ijV8IV87zcTq_EGN5MxINtok7go0A/view?usp=drivesdk'); return false;" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5 flex justify-between items-center">
                                      <span>bdf ترقيات واستقالات المنظمه</span>
-                                      <a href="#" onclick="openProtectedExamPdf('https://drive.google.com/file/d/1wW7ijV8IV87zcTq_EGN5MxINtok7go0A/view?usp=drivesdk'); return false;" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5 flex justify-between items-center">
+                                     <i class="fas fa-lock text-amber-400 text-xs"></i>
+                                 </a>
+                                 <a href="#" onclick="openProtectedExamPdf('alert:عفوا سوف يتم تفعيل الامتحان يوم الجمعه في تمام الساعه 9 مساء'); return false;" class="p-3 bg-gray-800/40 rounded-lg hover:bg-blue-600/40 transition text-sm text-white no-underline border border-white/5 flex justify-between items-center">
                                      <span>امتحان ميد ترم 2026</span>
                                      <i class="fas fa-lock text-amber-400 text-xs"></i>
                                  </a>
@@ -268,7 +270,7 @@
         <div class="bg-[#161b2c] border border-gray-700 rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
             <h3 class="text-xl font-bold text-amber-400">أدخل كود الامتحان</h3>
             <p class="text-sm text-gray-300 leading-relaxed">
-                ملف <span class="text-white font-bold">bdf ترقيات واستقالات المنظمه</span> مقفول. ارجع للرئيسية واضغط على <span class="text-amber-300 font-bold">كود الامتحانات</span> للحصول على كودك الخاص.
+                هذا العنصر مقفول. ارجع للرئيسية واضغط على <span class="text-amber-300 font-bold">كود الامتحانات</span> للحصول على كودك الخاص.
             </p>
             <input id="examCodeInput" type="text" placeholder="مثال: EX-A1B2C3" class="w-full px-4 py-3 rounded-xl bg-[#0b0f1a] border border-gray-600 text-white text-center font-mono tracking-widest uppercase focus:outline-none focus:border-amber-400">
             <p id="examUnlockError" class="text-xs text-red-400 hidden"></p>
@@ -348,7 +350,11 @@
 
             const targetUrl = pendingProtectedPdfUrl;
             closeExamUnlockModal();
-            window.open(targetUrl, "_blank", "noopener,noreferrer");
+            if (targetUrl.startsWith("alert:")) {
+                alert(targetUrl.slice(6));
+            } else {
+                window.open(targetUrl, "_blank", "noopener,noreferrer");
+            }
         }
 
         document.getElementById('examCodeInput').addEventListener('keydown', function(e) {
