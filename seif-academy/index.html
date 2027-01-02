@@ -368,22 +368,50 @@ input:focus {
 .whatsapp-btn:hover {
     transform: translateY(-3px);
 }
+
+/* ===========================
+   الدخلة المدمجة (القديمة + الجديدة Dr Seif)
+   =========================== */
 #splash-screen {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: var(--bg-main);
+    inset: 0;
+    background-color: #0b0914;
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 99999;
-    transition: opacity 0.5s ease, transform 0.5s ease;
+    overflow: hidden;
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+#splash-screen.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
+.intro-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 18px;
+    opacity: 0;
+    transform: scale(0.97);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+}
+.intro-stage.is-active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+/* المرحلة 1: الدخلة القديمة */
 .splash-content {
     text-align: center;
+    max-width: 680px;
 }
 
 .splash-logo {
@@ -395,20 +423,129 @@ input:focus {
 }
 
 .splash-title {
-    color: var(--text-main);
-    font-size: 1.8rem;
+    color: #f8fafc;
+    font-size: clamp(1.15rem, 3.2vw, 1.8rem);
     margin-bottom: 25px;
     font-weight: 700;
+    line-height: 1.7;
 }
 
 .splash-loader {
     width: 45px;
     height: 45px;
-    border: 4px solid rgba(59, 130, 246, 0.1);
+    border: 4px solid rgba(59, 130, 246, 0.15);
     border-top: 4px solid var(--primary);
     border-radius: 50%;
     margin: 0 auto;
     animation: spin 0.8s linear infinite;
+}
+
+/* المرحلة 2: الدخلة الجديدة Dr Seif بالمكعبات */
+.ds-stage {
+    background: radial-gradient(circle at 50% 40%, #1c1538 0%, #0b0914 75%);
+    justify-content: space-between;
+    padding: 36px 18px 28px;
+}
+
+.ds-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: radial-gradient(circle at center, #000 40%, transparent 92%);
+    -webkit-mask-image: radial-gradient(circle at center, #000 40%, transparent 92%);
+    pointer-events: none;
+}
+
+.ds-center {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+}
+
+.ds-canvas {
+    max-width: 96vw;
+    width: min(760px, 95vw);
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 12px 30px rgba(99, 102, 241, 0.25));
+}
+
+.ds-sub-en {
+    margin-top: 14px;
+    font-size: clamp(18px, 3.6vw, 26px);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #ffffff;
+    text-transform: lowercase;
+    text-shadow: 0 0 18px rgba(139, 92, 246, 0.65);
+    direction: ltr;
+}
+
+.ds-sub-ar {
+    margin-top: 10px;
+    font-size: clamp(14px, 2.8vw, 18px);
+    font-weight: 700;
+    color: #e2e8f0;
+    line-height: 1.7;
+    max-width: 560px;
+}
+
+.ds-sub-ar span {
+    display: block;
+    font-size: clamp(12px, 2.4vw, 15px);
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-top: 2px;
+}
+
+.ds-footer {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-top: 14px;
+}
+
+.ds-enter-btn {
+    border: 1px solid rgba(196, 181, 253, 0.45);
+    border-radius: 14px;
+    padding: 13px 34px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #6366f1, #9333ea);
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(124, 58, 237, 0.42);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.ds-enter-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(124, 58, 237, 0.6);
+}
+
+.ds-skip-btn {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 100001;
+    padding: 7px 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 15, 26, 0.78);
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
 }
 
 .neon-title {
@@ -583,13 +720,37 @@ input:focus {
     <button id="theme-toggle" onclick="toggleTheme()">
         <i id="theme-icon" class="fas fa-sun"></i>
     </button>
-    <div id="splash-screen">
-        <div class="splash-content">
-            <i class="fas fa-graduation-cap splash-logo"></i>
-            <h1 class="splash-title">وَأَنَّ هَذَا صِرَاطِي مُسْتَقِيمًا فَاتَّبِعُوهُ وَلَا تَتَّبِعُوا السُّبُلَ فَتَفَرَّقَ بِكُمْ عَنْ سَبِيلِهِ ۚ ذَٰلِكُمْ وَصَّاكُمْ بِهِ لَعَلَّكُمْ تَتَّقُونَ</h1>
-            <div class="splash-loader"></div>
-        </div>
+
+    <!-- الدخلة المدمجة: القديمة أولاً ثم الجديدة Dr Seif -->
+    <div id="splash-screen" role="dialog" aria-modal="true">
+        <!-- المرحلة 1: الدخلة القديمة -->
+        <section id="introStageLegacy" class="intro-stage is-active">
+            <div class="splash-content">
+                <i class="fas fa-graduation-cap splash-logo"></i>
+                <h1 class="splash-title">وَأَنَّ هَذَا صِرَاطِي مُسْتَقِيمًا فَاتَّبِعُوهُ وَلَا تَتَّبِعُوا السُّبُلَ فَتَفَرَّقَ بِكُمْ عَنْ سَبِيلِهِ ۚ ذَٰلِكُمْ وَصَّاكُمْ بِهِ لَعَلَّكُمْ تَتَّقُونَ</h1>
+                <div class="splash-loader"></div>
+            </div>
+        </section>
+
+        <!-- المرحلة 2: الدخلة الجديدة Dr Seif -->
+        <section id="introStageDrSeif" class="intro-stage ds-stage">
+            <div class="ds-grid-bg"></div>
+            <div class="ds-center">
+                <canvas id="drSeifCanvas" class="ds-canvas"></canvas>
+                <div class="ds-sub-en">seif hatem</div>
+                <div class="ds-sub-ar">
+                    أكاديمية سيف التعليمية | تخصص BIS
+                    <span>المنصة التعليمية الشاملة</span>
+                </div>
+            </div>
+            <div class="ds-footer">
+                <button type="button" id="enterPlatformBtn" class="ds-enter-btn">دخول المنصة ←</button>
+            </div>
+        </section>
+
+        <button type="button" id="skipIntroBtn" class="ds-skip-btn">تخطي الدخلة</button>
     </div>
+
 <div id="mySidebar" class="sidebar">
     <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
     <a href="#" onclick="goToLogin()"><i class="fas fa-home"></i> الرئيسية</a>
@@ -814,7 +975,7 @@ input:focus {
     , "01019684503", "01090828974", "01008901773", "01010822817", "01067182270", "01099441648", "01011047913", "01069177282", "01096486471", "01284655168", "01065362869", "01149213341", "01068291040", "01559173294", "01015541907", "01113534996", "01002148488", "01281022388", "01029091725","01024097772","01022681280","01015305980","01063366584","01210718941","01068517687","01014113723","01027875619","01024908640","01033651769", "01017678227", "01016054679", "01127324780", "01554588159", "01032346454", "01092627331", "01090430372", "01020828609", "01557868063", "01229579779", "01009674239", "01118772651", "01096896424", "01274910604", "01226472681", "01004009034", "01023731162", "01556279610", "01034799972","01223952569","01004212280","01225256415","01558801728","01050101600","01029017985","01006076347","01003674885","01503747487","01069223376","01559090174","01211980941","01032069616","01067956092","01104814372","01013055930","01012948651","01147686568","01063935055",
     ,"01031372272","01060726539","01005690109","01027669705","01017600126","01558830059","01008313903","01030495492","01013392783","01200219495","01019730645","01022591923","01212914472","01000350511","01064526118","01003143090","01009896419","01040857012","01055327570","01021626003","01017329625","01019779834","01017600126","01067715317","01091670196","01032163394","01017600126","01055281800","01143641512","01284811241","01068179847","01028182879","1148821817","01033044479","01116718698","01095079485","01553814260","01029791869","01080628823","01029791869","01024139556","01095772688","01289641059","01286225698","01015503596","01024681234","01021282461","01026038018","01281337828","01066356816","01015043979","01000691844","01119276224","01024524157","0105076722","01062334450","01026873061","01091352139","01026176894","01011398900","01027536482","01096197296","01095675699","01009670748","01018148685","01031812241","01068904169","01282163353","01034810557",
     ,"01556200917 ","01270225514","01556200917","01033642438","01018485011","01002148488","01278697945","01029271033","01092766690","01500771055","01016827131","01557475514","01096504788","01106113229","01092960756","01080543325","01551766354","01014551357","01060427992","01098656530","01274385331","01017983082","01158202276","01017600126","01017600126","01289240323","01023819478","01014783533","01092132751","01289006711","01062561429",
-    ,"01158202276","01023247803","01020693450","01092450818","01142863507","01004273830","01004273830","01001867266","01066547298","01025289438","01032133789","01037319289","01019010551","01032760168","01092960756","01102936226","01146939205","01006076347","01028574745","01060278431","01204522161","01020446380","01098358251","01282054503","01030407937","01009896419","01044766318","01044766318","01044766811","01044766811","00000",
+    ,"01158202276","01023247803","01020693450","01092450818","01142863507","01004273830","01004273830","01001867266","01066547298","01025289438","01032133789","01037319289","01019010551","01032760168","01092960756","01102936226","01146939205","01006076347","01028574745","01060278431","01204522161","01020446380","01098358251","01282054503","01030407937","01009896419","01044766318","01044766318","01044766811","01044766811",
     ,"01044766811","01066177090","01131542352","01042736810","01006987914","01125096828","01282908126","01501224404","01557470965","01500305117","01155376929","01277914498","01097878392","01029594593","01018190457","01027342494","01009383860","01030615070","01007839338","01226708682","01090792342","01040899054","01035056021","01070136108","01028341947","01000256209","01557591366","01022387186","01118049824","01008009146","01066975648","01014665939","01022193046",
     ,"01013629443","01029382616","01020298514","01555795413","01201821632","01003598719","01026210827","01012442577","01034750214","01112980120","01223538953","01043018963","01017231588","01024331427","01556387405","01030491375","01038861979","01024331427","01037781522","01030625786","01012876195","01070613066","01144535085","01070613066","01030625786","01156968878","01210145227","01142863507","01093274331","01032786798","01097361519","01038689970","01111325789",
     ,"01068179847"];
@@ -1080,18 +1241,132 @@ input:focus {
         }
     });
 
-    window.addEventListener("DOMContentLoaded", () => {
-        setTimeout(() => {
-            const splash = document.getElementById("splash-screen");
-            if (splash) {
-                splash.style.opacity = "0";
-                splash.style.transform = "scale(1.05)";
-                setTimeout(() => {
-                    splash.style.display = "none";
-                }, 500); 
+    /* ===========================
+       تشغيل الدخلتين (القديمة ثم Dr Seif بالمكعبات)
+       =========================== */
+    (function initCombinedIntro() {
+        const INTRO_KEY = "sab_combined_intro_seen_v1";
+        const splash = document.getElementById("splash-screen");
+        const stageLegacy = document.getElementById("introStageLegacy");
+        const stageDrSeif = document.getElementById("introStageDrSeif");
+        const skipBtn = document.getElementById("skipIntroBtn");
+        const enterBtn = document.getElementById("enterPlatformBtn");
+        const canvas = document.getElementById("drSeifCanvas");
+
+        if (!splash || !canvas) return;
+
+        // لو الدخلة ظهرت في الجلسة الحالية، اخفها مباشرة
+        if (sessionStorage.getItem(INTRO_KEY) === "1") {
+            splash.remove();
+            return;
+        }
+
+        let rafId = null;
+        let stageTimer = null;
+
+        function startDrSeifCubes() {
+            const ctx = canvas.getContext("2d");
+
+            // رسم كلمة "Dr Seif" على Canvas مؤقت واستخراج نقاط المكعبات منها
+            const textW = 760;
+            const textH = 180;
+            const off = document.createElement("canvas");
+            off.width = textW;
+            off.height = textH;
+            const octx = off.getContext("2d");
+
+            octx.fillStyle = "#ffffff";
+            octx.textAlign = "center";
+            octx.textBaseline = "middle";
+            octx.font = "900 132px 'Segoe UI', Arial, sans-serif";
+            octx.fillText("Dr Seif", textW / 2, textH / 2 + 4);
+
+            const imgData = octx.getImageData(0, 0, textW, textH).data;
+            const step = 12; // حجم الشبكة
+            const cell = 9;  // حجم المكعب
+            canvas.width = textW;
+            canvas.height = textH;
+
+            const cubes = [];
+            for (let y = 0; y < textH; y += step) {
+                for (let x = 0; x < textW; x += step) {
+                    const idx = (y * textW + x) * 4 + 3;
+                    if (imgData[idx] > 140) {
+                        cubes.push({
+                            tx: x,
+                            ty: y,
+                            x: x + (Math.random() - 0.5) * 420,
+                            y: y + (Math.random() - 0.5) * 260,
+                            rot: (Math.random() - 0.5) * 1.6,
+                            delay: (x / textW) * 650 + Math.random() * 180
+                        });
+                    }
+                }
             }
-        }, 2500);
-    });
+
+            const startTime = performance.now();
+            const duration = 1150;
+
+            function easeOutCubic(t) {
+                return 1 - Math.pow(1 - t, 3);
+            }
+
+            function draw(now) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (const cube of cubes) {
+                    const elapsed = Math.max(0, now - startTime - cube.delay);
+                    const p = Math.min(1, elapsed / duration);
+                    const e = easeOutCubic(p);
+
+                    const cx = cube.x + (cube.tx - cube.x) * e;
+                    const cy = cube.y + (cube.ty - cube.y) * e;
+                    const rot = cube.rot * (1 - e);
+
+                    ctx.save();
+                    ctx.translate(cx + cell / 2, cy + cell / 2);
+                    ctx.rotate(rot);
+
+                    // ظل 3D للمكعب
+                    ctx.fillStyle = "rgba(124, 58, 237, 0.45)";
+                    ctx.fillRect(-cell / 2 + 1.5, -cell / 2 + 2.5, cell, cell);
+
+                    // وجه المكعب الأبيض
+                    const grad = ctx.createLinearGradient(-cell / 2, -cell / 2, cell / 2, cell / 2);
+                    grad.addColorStop(0, "#ffffff");
+                    grad.addColorStop(1, "#cbd5e1");
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(-cell / 2, -cell / 2, cell, cell);
+
+                    ctx.restore();
+                }
+
+                rafId = requestAnimationFrame(draw);
+            }
+
+            rafId = requestAnimationFrame(draw);
+        }
+
+        function showDrSeifStage() {
+            stageLegacy.classList.remove("is-active");
+            stageDrSeif.classList.add("is-active");
+            startDrSeifCubes();
+        }
+
+        function closeIntro() {
+            clearTimeout(stageTimer);
+            if (rafId) cancelAnimationFrame(rafId);
+            sessionStorage.setItem(INTRO_KEY, "1");
+            splash.classList.add("is-hidden");
+            setTimeout(() => splash.remove(), 600);
+        }
+
+        // المرحلة 1 (الدخلة القديمة) لمدة 2.5 ثانية ثم تفتح دخلة Dr Seif
+        stageTimer = setTimeout(showDrSeifStage, 2500);
+
+        skipBtn?.addEventListener("click", closeIntro);
+        enterBtn?.addEventListener("click", closeIntro);
+    })();
 
     function toggleTheme() {
         const body = document.body;
